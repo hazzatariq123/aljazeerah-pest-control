@@ -1,0 +1,10 @@
+{
+  "name": "insectra-pest-control",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // every URL is prerendered to /<path>/index.html; anything else is a real 404
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

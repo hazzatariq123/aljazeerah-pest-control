@@ -1,0 +1,20 @@
+/** Every sector page (k: "sector" in public/content/index.json), linked from the SECTORS menu. */
+export const SECTOR_LINKS: { label: string; href: string }[] = [
+  { label: 'Residential', href: '/residential-pest-control/' },
+  { label: 'Commercial', href: '/commercial-pest-control/' },
+  { label: 'Villas', href: '/villa-pest-control/' },
+  { label: 'Offices', href: '/office-pest-control/' },
+  { label: 'Restaurants', href: '/restaurant-pest-control/' },
+  { label: 'Cafeterias', href: '/cafeteria-pest-control/' },
+  { label: 'Bakeries', href: '/bakery-pest-control/' },
+  { label: 'Supermarkets', href: '/supermarket-pest-control/' },
+  { label: 'Shops', href: '/pest-control-in-shops/' },
+  { label: 'Salons', href: '/pest-control-in-salon/' },
+  { label: 'Hotels', href: '/hotel-pest-control/' },
+  { label: 'Hospitals', href: '/hospital-pest-control/' },
+  { label: 'Schools', href: '/school-pest-control/' },
+  { label: 'Universities', href: '/university-pest-control/' },
+  { label: 'Mosques', href: '/mosque-pest-control/' },
+  { label: 'Warehouses', href: '/warehouse-pest-control/' },
+  { label: 'Factories', href: '/factory-pest-control/' },
+];

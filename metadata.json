@@ -1,0 +1,6 @@
+{
+  "name": "Insectra — Bugs & Pest Control",
+  "description": "Licensed residential and commercial pest control services, termite protection, eco-safe extermination, transparent pricing plans, and DIY prevention supplies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

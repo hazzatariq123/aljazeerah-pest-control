@@ -1,0 +1,26 @@
+# Old aljazeerahpestcontrol.ae URLs that redirected on the WordPress site
+/ant-pest-control-2/ /ant-pest-control/ 301
+/ant-pest-control-2 /ant-pest-control/ 301
+/locations/pest-control-sharjah/ /pest-control-sharjah/ 301
+/locations/pest-control-sharjah /pest-control-sharjah/ 301
+# Old WordPress / Rank Math sitemap files
+/sitemap_index.xml /sitemap.xml 301
+/page-sitemap1.xml /sitemap.xml 301
+/page-sitemap2.xml /sitemap.xml 301
+/post-sitemap.xml /sitemap.xml 301
+/category-sitemap.xml /sitemap.xml 301
+/local-sitemap.xml /sitemap.xml 301
+# Removed page: Dubai is the home page
+/pest-control-dubai/ / 301
+/pest-control-dubai / 301
+
+# Common old/guessed URLs
+/about-us/ /about/ 301
+/about-us /about/ 301
+/contact-us/ /contact/ 301
+/contact-us /contact/ 301
+/home/ / 301
+/home / 301
+/feed/ /blog/ 301
+/feed /blog/ 301
+/blog/page/* /blog/ 301

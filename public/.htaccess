@@ -1,0 +1,42 @@
+# Used only when dist/ is hosted on Apache/LiteSpeed (e.g. Hostinger). Cloudflare uses _redirects instead.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# one hop to https + non-www
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://aljazeerahpestcontrol.ae%{REQUEST_URI} [R=301,L]
+# old URLs
+RewriteRule ^about-us/?$ /about/ [R=301,L]
+RewriteRule ^contact-us/?$ /contact/ [R=301,L]
+RewriteRule ^home/?$ / [R=301,L]
+RewriteRule ^pest-control-dubai/?$ / [R=301,L]
+RewriteRule ^ant-pest-control-2/?$ /ant-pest-control/ [R=301,L]
+RewriteRule ^locations/pest-control-sharjah/?$ /pest-control-sharjah/ [R=301,L]
+RewriteRule ^(sitemap_index|page-sitemap\d*|post-sitemap\d*|category-sitemap|local-sitemap)\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^feed/?$ /blog/ [R=301,L]
+RewriteRule ^blog/page/ /blog/ [R=301,L]
+</IfModule>
+<IfModule mod_headers.c>
+<If "%{REQUEST_URI} =~ m#^/content/#">
+Header set X-Robots-Tag "noindex"
+</If>
+</IfModule>
+# speed: compress text, keep hashed files and photos in the browser cache
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/javascript application/javascript application/json application/xml application/ld+json image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType application/json "access plus 1 hour"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType video/mp4 "access plus 1 month"
+</IfModule>

@@ -1,0 +1,12 @@
+/assets/index-*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/Footer-*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/ProcessAndProjects-*
+  Cache-Control: public, max-age=31536000, immutable
+/*.webp
+  Cache-Control: public, max-age=2592000
+/content/*
+  X-Robots-Tag: noindex
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
