@@ -414,7 +414,7 @@ ${dubaiAreas.map((m) => `- [${m.a || m.h || m.t}](${SITE}${m.p})`).join('\n')}
 ${sectors.map(line).join('\n')}
 
 ## Optional
-${otherAreas.map((m) => `- [${m.a || m.h || m.t}, ${m.c}](${SITE}${m.p})`).join('\n')}
+${otherAreas.map((m) => `- [${m.a || m.h || m.t}${m.c ? `, ${m.c}` : ''}](${SITE}${m.p})`).join('\n')}
 ${posts.map(line).join('\n')}
 `;
 fs.writeFileSync(path.join(DIST, 'llms.txt'), llms);

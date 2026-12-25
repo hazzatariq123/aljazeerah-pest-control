@@ -103,7 +103,7 @@ export const PEST_LANDING_PAGES: Record<PestPageId, PestLandingConfig> = {
     heroBottomWord: 'CONTROL',
     heroBadge: 'Same-Day 24-Hour Elimination · Dubai, Sharjah & Ajman',
     heroDescription:
-      'Specialists in cockroach termination with 10+ years of experience across Dubai, Sharjah & Ajman. Free site inspection, odorless German gel bait technology, and guaranteed 24-hour elimination for homes, kitchens & commercial spaces.',
+      'Specialists in cockroach termination with 15+ years of experience across Dubai, Sharjah & Ajman. Free site inspection, odorless German gel bait technology, and guaranteed 24-hour elimination for homes, kitchens & commercial spaces.',
     heroImage: '/assets/subpages/cockroach-hero.webp',
     heroAlt: 'Spotless modern kitchen countertop and stainless cabinetry protected by odorless cockroach gel treatment',
     statValue: '10K+',
@@ -121,7 +121,7 @@ export const PEST_LANDING_PAGES: Record<PestPageId, PestLandingConfig> = {
       'We guarantee you won’t see a single cockroach crawling after our treatment. Over the years, we have protected families from disease-carrying roaches & that’s why, we are ranked as the leading cockroach control company in Dubai & Sharjah with immediate action, emergency services and same day elimination guarantee.',
     highlightsHeading: 'Why Choose Cockroach Removal Service:',
     highlights: [
-      'Licensed cockroach control experts with 10+ years Dubai experience',
+      'Licensed cockroach control experts with 15+ years Dubai experience',
       'Free home inspection & latest gel bait technology',
       'Trusted, registered company with affordable service rates',
       'Clear pricing & flexible payment plans available',
@@ -298,10 +298,10 @@ export const PEST_LANDING_PAGES: Record<PestPageId, PestLandingConfig> = {
     whyHeading:
       'Call Ant Pest Control Services in Dubai & Sharjah Without Any Delay!',
     whyDescription:
-      'Tiny ants create big problems—contaminating food supplies, spreading harmful bacteria, and damaging woodwork while multiplying rapidly from a few scouts into an army. With 10+ years of experience across Dubai, Sharjah & Ajman, our licensed specialists guarantee an ant-free space with same-day service and free site inspections.',
+      'Tiny ants create big problems—contaminating food supplies, spreading harmful bacteria, and damaging woodwork while multiplying rapidly from a few scouts into an army. With 15+ years of experience across Dubai, Sharjah & Ajman, our licensed specialists guarantee an ant-free space with same-day service and free site inspections.',
     highlightsHeading: 'Why Choose Our Ant Control Service:',
     highlights: [
-      'Licensed ant control experts with 10+ years Dubai & Sharjah experience',
+      'Licensed ant control experts with 15+ years Dubai & Sharjah experience',
       'Free site inspection & non-repellent queen elimination baiting',
       'Protects food supplies and prevents wood-burrowing structural damage',
       'Transparent pricing & same-day emergency dispatch available',
@@ -481,7 +481,7 @@ export const PEST_LANDING_PAGES: Record<PestPageId, PestLandingConfig> = {
       'We guarantee you won’t find a single bed bug right after our visit. Over the years, we have saved 10,000+ families from bed bug bites & that’s why we are ranked as a leading bed bug removal company in Dubai & Sharjah with immediate action, emergency services and same day termination guarantee.',
     highlightsHeading: 'Why Choose Our Bed Bug Removal Service:',
     highlights: [
-      'Licensed bed bug specialists with 10+ years Dubai experience',
+      'Licensed bed bug specialists with 15+ years Dubai experience',
       'Free home inspection & advanced heat treatment technology',
       'Trusted, registered company with budget-friendly rates',
       'Transparent pricing & convenient payment options available',
@@ -658,10 +658,10 @@ export const PEST_LANDING_PAGES: Record<PestPageId, PestLandingConfig> = {
     whyHeading:
       'Best Termites Control Service in Dubai, Sharjah, and Ajman — Protect Your Property From Termites!',
     whyDescription:
-      'Termites silently consume wood, wiring, and even foundations, causing costly hidden damage before being detected. With 10 years of experience across Dubai, Sharjah & Ajman, our certified termite control specialists deploy advanced baiting stations, wood injection, and chemical soil barriers to eliminate entire colonies permanently.',
+      'Termites silently consume wood, wiring, and even foundations, causing costly hidden damage before being detected. With 15 years of experience across Dubai, Sharjah & Ajman, our certified termite control specialists deploy advanced baiting stations, wood injection, and chemical soil barriers to eliminate entire colonies permanently.',
     highlightsHeading: 'Why Choose Our Termite Control Service:',
     highlights: [
-      'Licensed termite exterminators with 10+ years UAE property experience',
+      'Licensed termite exterminators with 15+ years UAE property experience',
       'Bait stations that attract & destroy entire subterranean colonies',
       'Precision wood injection & non-repellent soil barrier protection',
       'Free site inspection, moisture analysis & transparent quotations',
@@ -841,7 +841,7 @@ export const PEST_LANDING_PAGES: Record<PestPageId, PestLandingConfig> = {
       'We guarantee you won’t hear scratching sounds or find droppings after our professional rodent control service. Rodents chew wiring, contaminate food, and multiply quickly—time to kick them out permanently with our emergency rodent removal and structural exclusion service across Dubai and Sharjah.',
     highlightsHeading: 'Why Choose Our Rodent Removal Service:',
     highlights: [
-      'Licensed rodent control specialists with 10+ years Dubai experience',
+      'Licensed rodent control specialists with 15+ years Dubai experience',
       'Free property inspection & modern trapping technology',
       'Trusted, registered company with budget-friendly rates',
       'Transparent pricing & easy payment options available',
@@ -1021,7 +1021,7 @@ export const PEST_LANDING_PAGES: Record<PestPageId, PestLandingConfig> = {
       'We guarantee your outdoor spaces will be mosquito-free after our professional treatment. Over the years, we have protected families from dangerous mosquito-borne diseases—destroying breeding sites and resting adults with eco-safe fogging so you enjoy bite-free evenings across Dubai & Sharjah.',
     highlightsHeading: 'Why Choose Our Mosquito Removal Service:',
     highlights: [
-      'Licensed mosquito control specialists with 10+ years Dubai experience',
+      'Licensed mosquito control specialists with 15+ years Dubai experience',
       'Free property inspection & modern fogging equipment',
       'Registered, reliable company with competitive pricing',
       'Upfront costs & easy payment options available',
@@ -1201,7 +1201,7 @@ export const PEST_LANDING_PAGES: Record<PestPageId, PestLandingConfig> = {
       'We guarantee your home and kitchen will be fly-free after our thorough treatment. Over the years, we have protected 10K families from disease-carrying flies & that’s why we are ranked as the premier fly control company in Dubai & Sharjah with rapid response, emergency services and same day elimination guarantee.',
     highlightsHeading: 'Why Choose Our Fly Removal Service:',
     highlights: [
-      'Licensed fly control professionals with 10+ years Dubai experience',
+      'Licensed fly control professionals with 15+ years Dubai experience',
       'Free site inspection & advanced elimination equipment',
       'Established, registered company with affordable pricing',
       'Clear cost breakdown & flexible payment plans available',
@@ -1378,10 +1378,10 @@ export const PEST_LANDING_PAGES: Record<PestPageId, PestLandingConfig> = {
     whyHeading:
       'Best Bird Pest Control Company in Dubai — Humane Proofing & Lasting Protection!',
     whyDescription:
-      'Pigeons and nuisance birds cause messy acidic droppings, noise, and damage to AC units, balconies, roofs, and cars. Unlike temporary fixes, our 10-year Dubai specialists thoroughly sanitize affected zones and install marine-grade spikes, UV nets, and deterrent systems backed by our service guarantee.',
+      'Pigeons and nuisance birds cause messy acidic droppings, noise, and damage to AC units, balconies, roofs, and cars. Unlike temporary fixes, our 15-year Dubai specialists thoroughly sanitize affected zones and install marine-grade spikes, UV nets, and deterrent systems backed by our service guarantee.',
     highlightsHeading: 'Why Pick Our Bird Control Company:',
     highlights: [
-      '10+ years experience installing humane spikes, nets & deterrents in UAE',
+      '15+ years experience installing humane spikes, nets & deterrents in UAE',
       'Complete dropping cleanup, bio-sanitization & odor removal included',
       'Free balcony, facade & AC ledge site evaluation across Dubai',
       'Weather-tested hardware engineered for Dubai heat without harming birds',
@@ -1561,7 +1561,7 @@ export const PEST_LANDING_PAGES: Record<PestPageId, PestLandingConfig> = {
       'While honey bees play a vital role in our ecosystem, hives inside wall cavities, gardens, roof spaces, or balconies pose real sting hazards—especially for children, pets, and allergy sufferers. Our trained specialists safely relocate colonies using protective equipment and eco-friendly methods within 90 minutes.',
     highlightsHeading: 'Why Choose Our Honey Bee Control Service:',
     highlights: [
-      '10+ years of experience in safe, bee-friendly colony relocation in UAE',
+      '15+ years of experience in safe, bee-friendly colony relocation in UAE',
       'Rapid emergency response within 90 minutes across Dubai, Sharjah & Ajman',
       'Free property assessment & full honeycomb extraction to stop wall leaks',
       'Specialized protective gear ensuring zero sting risk for your household',
@@ -1741,7 +1741,7 @@ export const PEST_LANDING_PAGES: Record<PestPageId, PestLandingConfig> = {
       'We guarantee your home will be completely lizard-free after our expert service. We are ranked as the leading lizard control company in Dubai & Sharjah with quick response, emergency services, insect food-source reduction, and same day removal guarantee.',
     highlightsHeading: 'Why Choose Our Lizard Removal Service:',
     highlights: [
-      'Licensed lizard control experts with 10+ years Dubai experience',
+      'Licensed lizard control experts with 15+ years Dubai experience',
       'Free home assessment & humane capture techniques',
       'Trusted, certified company with reasonable service rates',
       'Honest pricing & convenient payment methods available',
@@ -1918,10 +1918,10 @@ export const PEST_LANDING_PAGES: Record<PestPageId, PestLandingConfig> = {
     whyHeading:
       'Advanced Wasp Control Services in Dubai & Sharjah — Your Safety Is Our Priority!',
     whyDescription:
-      'Wasps are aggressive with stingers—their nests expand rapidly near roofs, gardens, and balconies, putting households at risk of painful stings and allergic reactions. Serving Dubai, Sharjah & Ajman for a decade, our certified team uses full protective gear, targeted treatments, and preventive sprays for complete elimination.',
+      'Wasps are aggressive with stingers—their nests expand rapidly near roofs, gardens, and balconies, putting households at risk of painful stings and allergic reactions. Serving Dubai, Sharjah & Ajman for 15 years, our certified team uses full protective gear, targeted treatments, and preventive sprays for complete elimination.',
     highlightsHeading: 'Why Choose Our Wasp Control Company:',
     highlights: [
-      '10+ years of safe wasp & hornet nest removal across Dubai, Sharjah & Ajman',
+      '15+ years of safe wasp & hornet nest removal across Dubai, Sharjah & Ajman',
       'Full sting-proof protective gear & telescopic tools – zero risk to your family',
       'Same-day emergency nest clearance for roofs, gardens & balconies',
       'Preventive eave sprays included to stop surviving workers from rebuilding',
@@ -2098,7 +2098,7 @@ export const PEST_LANDING_PAGES: Record<PestPageId, PestLandingConfig> = {
     whyHeading:
       'Dubai’s Best Snake Control Company — Trained Handlers Ready 24/7 To Help!',
     whyDescription:
-      'A snake in your garden, garage, or home is an emergency—even non-venomous species can bite kids or pets and trigger panic. With 10+ years across Dubai, Sharjah & Ajman, our specially trained handlers distinguish venomous from harmless desert species for safe capture, release, and villa snake-proofing.',
+      'A snake in your garden, garage, or home is an emergency—even non-venomous species can bite kids or pets and trigger panic. With 15+ years across Dubai, Sharjah & Ajman, our specially trained handlers distinguish venomous from harmless desert species for safe capture, release, and villa snake-proofing.',
     highlightsHeading: 'Why Choose Our Snake Control Service:',
     highlights: [
       '24/7 rapid emergency snake capture across Dubai, Sharjah & Ajman',

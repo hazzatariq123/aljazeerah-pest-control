@@ -922,7 +922,7 @@ export function renderContentHtml(data: ContentData, manifest: ManifestEntry[] =
   }
 
   {
-    const city = data.kind === 'location' && me?.c ? me.c : 'Dubai';
+    const city = (data.kind === 'location' && (me?.c || me?.a)) || 'Dubai';
     const localized = localizeBlocks(blocks, city, data.kind === 'location' && !!me?.hub);
     blocks.splice(0, blocks.length, ...(data.kind === 'service' ? localized.filter((b) => b.t !== 'stat') : localized));
   }
@@ -986,7 +986,7 @@ ${waBtn(h1)}
 ${hero}
 <div class="w-full max-w-[1200px] mx-auto px-5 sm:px-10 py-12 sm:py-16 [content-visibility:auto] [contain-intrinsic-size:auto_3000px]">
 <article class="w-full">${body}</article>
-${callStrip(data.kind === 'location' && me?.c ? me.c : 'Dubai')}
+${callStrip((data.kind === 'location' && (me?.c || me?.a)) || 'Dubai')}
 ${relatedLinks(data, manifest)}
 </div>
 </div>`);

@@ -38,7 +38,7 @@ export const PEST_GUIDES: Record<string, PestGuide> = {
     name: 'Pest Control',
     noun: 'pest',
     expertise: [
-      'Al Jazeerah Pest Control has protected homes, villas, offices, restaurants and warehouses in Dubai for more than a decade. Our 35 in-house technicians are trained and certified, and every treatment we use is approved by Dubai Municipality, so your property stays safe and fully compliant.',
+      'Al Jazeerah Pest Control has protected homes, villas, offices, restaurants and warehouses in Dubai for more than 15 years. Our 35 in-house technicians are trained and certified, and every treatment we use is approved by Dubai Municipality, so your property stays safe and fully compliant.',
       'Dubai’s heat, air-conditioned interiors and dense buildings give pests food, water and shelter all year. That is why we never use one spray for every problem. We identify the exact pest, find where it breeds and how it gets in, and then choose the treatment that removes it at the source: gel baits for cockroaches, colony baits for ants, bait stations for rodents and larvicides for mosquitoes.',
     ],
     process: [
