@@ -26,14 +26,17 @@ export const WhatsAppLink: React.FC<{ topic?: string; className?: string; label?
 );
 
 /** Sticky Call + WhatsApp buttons, bottom right on every page (icons on mobile, icon + label on desktop) */
-export const FloatingContact: React.FC = () => {
+/** `mobileHidden`: on phones, stay away while the banner's own Call / WhatsApp buttons are on screen (home and service pages) */
+export const FloatingContact: React.FC<{ mobileHidden?: boolean }> = ({ mobileHidden = false }) => {
   const base =
     'h-14 min-w-14 rounded-full shadow-lg flex items-center justify-center gap-2.5 lg:h-12 lg:px-5 text-sm font-bold transition-colors active:scale-95';
   return (
     <div
       role="group"
       aria-label="Contact us"
-      className="fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] lg:right-6 lg:bottom-6 z-40 flex flex-col items-stretch gap-3"
+      className={`fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] lg:right-6 lg:bottom-6 z-40 flex flex-col items-stretch gap-3 transition-opacity duration-200 ${
+        mobileHidden ? 'max-lg:invisible max-lg:opacity-0' : ''
+      }`}
     >
       <a
         href={`tel:${PHONE_TEL}`}

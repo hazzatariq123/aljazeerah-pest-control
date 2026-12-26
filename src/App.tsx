@@ -109,8 +109,13 @@ export default function App() {
     if (!quoteModalOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setQuoteModalOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prev;
+      document.removeEventListener('keydown', onKeyDown);
     };
   }, [quoteModalOpen]);
   const [selectedService, setSelectedService] = useState('Cockroach Pest Control');
@@ -269,9 +274,12 @@ export default function App() {
   };
 
 
+  const isHome = activePage === 'home' && !contentPath;
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#14201A]">
       <Navbar
+        isHome={isHome}
         activePage={activePage}
         onNavigatePage={navigatePage}
         onOpenQuote={(serviceTitle) => openQuoteModal(serviceTitle)}
@@ -331,13 +339,14 @@ export default function App() {
 
       {/* Native-Style Fixed Bottom App Bar on Mobile */}
       <MobileBottomNav
+        isHome={isHome}
         activePage={activePage}
         activeBookingTitle={activeBookingTitle}
         onNavigatePage={navigatePage}
         onOpenQuote={(serviceTitle) => openQuoteModal(serviceTitle)}
       />
 
-      <FloatingContact />
+      <FloatingContact mobileHidden={(isHome || activePage !== 'home') && !showScrollTop} />
 
       {showScrollTop && (
         <button

@@ -172,7 +172,7 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
                 height={1067}
                 className="col-span-2 w-full h-full object-cover rounded-2xl"
               />
-              <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 sm:left-6 sm:translate-x-0 flex items-center gap-3 rounded-2xl bg-[#0B3B2B] text-white px-5 py-3.5 shadow-[0_18px_40px_-20px_rgba(11,59,43,0.7)]">
+              <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 sm:left-6 sm:translate-x-0 w-max max-w-[94%] flex items-center gap-3 rounded-2xl bg-[#0B3B2B] text-white px-5 py-3.5 shadow-[0_18px_40px_-20px_rgba(11,59,43,0.7)]">
                 <span className="font-display font-bold text-3xl leading-none text-[#B4F042] tabular-nums">15+</span>
                 <span className="text-[13px] leading-tight text-white/85">Years of pest control
                   <br />experience across UAE</span>
@@ -327,7 +327,7 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
                     </p>
                     <a
                       href={service.href}
-                      className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#0B3B2B] pb-1 border-b border-[#0B3B2B] hover:text-[#2E7D32] hover:border-[#2E7D32] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#0B3B2B] py-2.5 underline decoration-1 underline-offset-8 hover:text-[#2E7D32] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <span>View Details</span>
                       <ArrowRight className="w-4 h-4" />

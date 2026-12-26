@@ -236,7 +236,7 @@ const CLIENT_TESTIMONIALS = [
     name: 'Harrison Clark',
     role: 'Sharjah',
     quote:
-      'I have been a happy customer since 5 years , the chemicals they use are mild in smell but very effective , their people are very nice too.',
+      'I have been a happy customer since 5 years, the chemicals they use are mild in smell but very effective, their people are very nice too.',
   },
 ];
 
@@ -455,6 +455,16 @@ export const ProcessAndProjects: React.FC<ProcessAndProjectsProps> = ({ onGetInT
   const activeVideo = ALL_VIDEOS[videoIdx] ?? ALL_VIDEOS[0];
   const [activeTestimonialIndex, setActiveTestimonialIndex] = useState(0);
   const [selectedArticle, setSelectedArticle] = useState<BlogGuideItem | null>(null);
+  useEffect(() => {
+    if (!videoOpen && !selectedArticle) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setVideoOpen(false);
+      setSelectedArticle(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [videoOpen, selectedArticle]);
   const activeTestimonial = CLIENT_TESTIMONIALS[activeTestimonialIndex];
 
   return (
@@ -702,11 +712,11 @@ export const ProcessAndProjects: React.FC<ProcessAndProjectsProps> = ({ onGetInT
               </p>
             </div>
 
-            <div className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 md:grid-cols-3 md:gap-6 no-scrollbar -mx-5 px-5 md:mx-0 md:px-0 mt-10 sm:mt-14 pb-2 md:pb-0">
+            <div className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-5 sm:scroll-px-10 overscroll-x-contain gap-4 md:grid-cols-3 md:gap-6 no-scrollbar -mx-5 px-5 sm:-mx-10 sm:px-10 md:mx-0 md:px-0 mt-10 sm:mt-14 pb-2 md:pb-0">
               {HOW_IT_WORKS_STEPS.map((step) => (
                 <div
                   key={step.number}
-                  className="min-w-[82%] sm:min-w-[55%] md:min-w-0 snap-center shrink-0 relative rounded-[18px] bg-[#F3F4F3] px-7 sm:px-8 py-8 sm:py-9 overflow-hidden"
+                  className="w-[82%] sm:w-[46%] md:w-auto min-w-0 snap-start shrink-0 md:shrink relative rounded-[18px] border border-[#E3EAE4] bg-[#F3F4F3] px-7 sm:px-8 py-8 sm:py-9 overflow-hidden"
                 >
                   <FaintCrossedBugWatermark className="w-22 h-22 absolute top-6 right-6 pointer-events-none select-none" />
 
@@ -1001,11 +1011,13 @@ export const ProcessAndProjects: React.FC<ProcessAndProjectsProps> = ({ onGetInT
           aria-modal="true"
           aria-labelledby="video-modal-title"
           className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#041A11]/85 backdrop-blur-xs"
-          onClick={() => setVideoOpen(false)}
+          onClick={(e) => {
+            // no stopPropagation inside: GTM and in-app links need the click to reach document
+            if (e.target === e.currentTarget) setVideoOpen(false);
+          }}
         >
           <div
             className="bg-[#0B291E] text-white rounded-t-3xl sm:rounded-2xl border border-white/15 max-w-3xl w-full p-5 sm:p-8 shadow-2xl pb-safe animate-sheet-up"
-            onClick={(e) => e.stopPropagation()}
           >
             <div className="sm:hidden w-10 h-1.5 bg-white/30 rounded-full mx-auto mb-3" />
             <div className="flex items-start justify-between gap-4 mb-5">
@@ -1080,11 +1092,13 @@ export const ProcessAndProjects: React.FC<ProcessAndProjectsProps> = ({ onGetInT
           aria-modal="true"
           aria-labelledby="blog-modal-title"
           className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#07251B]/75 backdrop-blur-xs"
-          onClick={() => setSelectedArticle(null)}
+          onClick={(e) => {
+            // no stopPropagation inside: GTM and in-app links need the click to reach document
+            if (e.target === e.currentTarget) setSelectedArticle(null);
+          }}
         >
           <div
             className="bg-white rounded-t-3xl sm:rounded-2xl border border-[#DCE4DD] max-w-xl w-full max-h-[88vh] sm:max-h-[90vh] overflow-y-auto p-5 sm:p-8 shadow-2xl pb-safe animate-sheet-up"
-            onClick={(e) => e.stopPropagation()}
           >
             <div className="sm:hidden w-10 h-1.5 bg-[#CFD9D1] rounded-full mx-auto mb-3" />
             <div className="flex items-start justify-between gap-4 mb-4">

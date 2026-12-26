@@ -10,6 +10,8 @@ import {
 import { SECTOR_LINKS } from '../data/sectors';
 
 interface NavbarProps {
+  /** true only on the real home page (area and info pages also have activePage 'home') */
+  isHome: boolean;
   activePage: 'home' | ServicePageId;
   onNavigatePage: (page: 'home' | ServicePageId, anchorId?: string) => void;
   onOpenQuote: (serviceTitle?: string) => void;
@@ -30,6 +32,7 @@ const LOCATION_LINKS = [
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
+  isHome,
   activePage,
   onNavigatePage,
   onOpenQuote,
@@ -47,6 +50,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [sectorsMenuOpen, setSectorsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [areaLinks, setAreaLinks] = useState<{ href: string; name: string; city: string }[]>([]);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const cleaningDropdownRef = useRef<HTMLDivElement>(null);
 
@@ -61,6 +65,10 @@ export const Navbar: React.FC<NavbarProps> = ({
       if (e.key === 'Escape') {
         setPestMenuOpen(false);
         setCleaningMenuOpen(false);
+        setLocationsMenuOpen(false);
+        setSectorsMenuOpen(false);
+        setSearchOpen(false);
+        setDrawerOpen(false);
       }
     };
     const onClickOutside = (e: MouseEvent) => {
@@ -80,6 +88,32 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
   }, []);
 
+  // Every search starts empty
+  useEffect(() => {
+    if (!searchOpen) setSearchQuery('');
+  }, [searchOpen]);
+
+  // The area list is only loaded when somebody opens the search
+  useEffect(() => {
+    if (!searchOpen || areaLinks.length) return;
+    import('../data/areas.json')
+      .then(({ default: cities }) => {
+        const seen = new Set<string>();
+        const links: { href: string; name: string; city: string }[] = [];
+        const add = (href: string, name: string, city: string) => {
+          if (seen.has(href)) return;
+          seen.add(href);
+          links.push({ href, name, city });
+        };
+        for (const c of cities) {
+          if (c.hub) add(c.hub, c.city, 'All areas');
+          for (const [href, name] of c.areas) add(href, name, c.city);
+        }
+        setAreaLinks(links);
+      })
+      .catch(() => undefined);
+  }, [searchOpen, areaLinks.length]);
+
   const handleServiceItemClick = (item: PestMenuItem | CleaningMenuItem) => {
     setPestMenuOpen(false);
     setCleaningMenuOpen(false);
@@ -89,11 +123,15 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   const allSearchableServices = [...PEST_MENU_ITEMS, ...CLEANING_MENU_ITEMS];
+  const query = searchQuery.trim().toLowerCase();
   const filteredResults = allSearchableServices.filter(
-    (s) =>
-      s.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      s.tagline.toLowerCase().includes(searchQuery.toLowerCase())
+    (s) => s.label.toLowerCase().includes(query) || s.tagline.toLowerCase().includes(query)
   );
+  const filteredAreas = query
+    ? areaLinks
+        .filter((a) => `pest control in ${a.name} ${a.city}`.toLowerCase().includes(query))
+        .slice(0, 12)
+    : [];
 
   const isPestActive =
     activePage !== 'home' && PEST_MENU_ITEMS.some((item) => item.id === activePage);
@@ -101,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     activePage !== 'home' && CLEANING_MENU_ITEMS.some((item) => item.id === activePage);
 
   const activeBookingTitle =
-    activePage === 'home'
+    isHome
       ? undefined
       : allSearchableServices.find((item) => item.id === activePage)?.bookingService;
 
@@ -145,7 +183,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onNavigatePage('home', 'home');
               }}
               className={`text-[12px] font-medium tracking-wider transition-colors whitespace-nowrap shrink-0 ${
-                activePage === 'home' ? 'text-[#2E7D32]' : 'text-[#14201A] hover:text-[#2E7D32]'
+                isHome ? 'text-[#2E7D32]' : 'text-[#14201A] hover:text-[#2E7D32]'
               }`}
             >
               HOME
@@ -729,18 +767,20 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Search pest and cleaning services"
+          aria-label="Search services and areas"
           className="fixed inset-0 z-50 flex items-end sm:items-start justify-center p-0 sm:pt-24 sm:px-4 bg-black/65 backdrop-blur-xs"
-          onClick={() => setSearchOpen(false)}
+          onClick={(e) => {
+            // no stopPropagation inside: GTM and in-app links need the click to reach document
+            if (e.target === e.currentTarget) setSearchOpen(false);
+          }}
         >
           <div
             className="bg-white rounded-t-3xl sm:rounded-2xl border border-[#DCE4DD] max-w-lg w-full max-h-[85vh] flex flex-col p-5 sm:p-6 shadow-2xl pb-safe animate-sheet-up"
-            onClick={(e) => e.stopPropagation()}
           >
             <div className="sm:hidden w-10 h-1.5 bg-[#CFD9D1] rounded-full mx-auto mb-3 shrink-0" />
             <div className="flex items-center justify-between gap-3 mb-4 shrink-0">
               <h3 className="font-display font-bold text-lg text-[#14201A]">
-                Search All Services
+                Search Services &amp; Areas
               </h3>
               <button
                 type="button"
@@ -755,10 +795,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             <input
               type="search"
               autoFocus
-              placeholder="Search cockroach, termites, villa cleaning, water tank, elevator..."
+              aria-label="Search services and areas"
+              placeholder="Try cockroach, villa cleaning, Marina…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-11 px-4 rounded-lg border border-[#CFD9D1] bg-[#F8FAF8] text-sm text-[#14201A] focus:outline-none focus:ring-2 focus:ring-[#2E7D32] mb-4"
+              className="w-full h-11 px-4 rounded-lg border border-[#CFD9D1] bg-[#F8FAF8] text-base sm:text-sm text-[#14201A] focus:outline-none focus:ring-2 focus:ring-[#2E7D32] mb-4 shrink-0"
             />
 
             <ul className="space-y-1.5 max-h-64 overflow-y-auto">
@@ -779,9 +820,26 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </button>
                 </li>
               ))}
-              {filteredResults.length === 0 && (
+              {filteredAreas.map((a) => (
+                <li key={a.href}>
+                  <a
+                    href={a.href}
+                    onClick={() => setSearchOpen(false)}
+                    className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-[#EFF4F0] transition-colors"
+                  >
+                    <div>
+                      <div className="font-display font-semibold text-sm text-[#14201A]">
+                        Pest Control in {a.name}
+                      </div>
+                      <div className="text-xs text-[#5A6B62]">{a.city}</div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-[#2E7D32]" />
+                  </a>
+                </li>
+              ))}
+              {filteredResults.length === 0 && filteredAreas.length === 0 && (
                 <li className="py-6 text-center text-sm text-[#5A6B62]">
-                  No matching service found. Try &ldquo;Villa Cleaning&rdquo; or &ldquo;Termite&rdquo;.
+                  Nothing found. Try &ldquo;Termite&rdquo;, &ldquo;Villa Cleaning&rdquo; or an area like &ldquo;Al Barsha&rdquo;.
                 </li>
               )}
             </ul>

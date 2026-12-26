@@ -118,6 +118,21 @@ const isEyebrow = (b: Block, next?: Block) =>
   b.t === 'h' && b.x.split(/\s+/).length <= 3 && next?.t === 'h';
 
 // card heading/text keyword -> photo topic (first match wins; heading is checked before text)
+/** 2025-12-15 -> 15 December 2025 */
+const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+const niceDate = (d: string) => d.replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, y, m, day) => `${Number(day)} ${MONTHS[Number(m) - 1]} ${y}`);
+
+/** cleaning cards show the job itself, not a general cleaning photo */
+const CLEANING_CARD: [RegExp, string][] = [
+  [/water tank/i, 'water-tank'],
+  [/glass|window|facade/i, 'glass-cleaning'],
+  [/elevator.*polish|polish.*elevator/i, 'elevator-polishing'],
+  [/elevator|\blift\b/i, 'elevator-cleaning'],
+  [/villa clean/i, 'villa-cleaning'],
+  [/paper removal/i, 'paper-removal'],
+  [/general cleaning/i, 'general-cleaning'],
+];
+
 const CARD_TOPICS: [RegExp, string][] = [
   [/cockroach|roach/i, 'cockroach'],
   [/bed ?bugs?/i, 'bedbug'],
@@ -155,6 +170,8 @@ const hash = (s: string) => {
 
 /** Pick a relevant photo for a card; varies per page so neighbouring area pages don't all look identical */
 function cardPhoto(h: string, x: string, seed: string, used: Set<string>) {
+  const job = CLEANING_CARD.find(([re]) => re.test(h));
+  if (job) return { f: `/assets/cleaning/${job[1]}-hero.webp`, alt: h };
   const topic =
     CARD_TOPICS.find(([re]) => re.test(h))?.[1] ?? CARD_TOPICS.find(([re]) => re.test(x))?.[1] ?? 'spray';
   const pool = CARD_IMAGES[topic] || CARD_IMAGES.spray;
@@ -295,10 +312,14 @@ function renderBody(input: Block[], seed = ''): string {
         );
         break;
       case 'h': {
+        // old theme titles that have nothing of their own under them
+        if (/^(pest control services|other services)$/i.test(b.x.trim()) && (!next || next.t === 'quote' || next.t === 'raw' || next.t === 'h')) break;
+        // a label or heading right above belongs to this one: keep them close together
+        const close = blocks[i - 1]?.t === 'h';
         const lvl = Math.min(Math.max(b.l, 2), 4); // page keeps a single H1 (in the hero)
         const cls =
           lvl === 2
-            ? 'font-display font-semibold text-[clamp(1.5rem,3.2vw,2.1rem)] leading-[1.2] tracking-tight text-[#0B3B2B] mt-12 mb-4 first:mt-0 text-balance'
+            ? 'font-display font-semibold text-[clamp(1.5rem,3.2vw,2.1rem)] leading-[1.2] tracking-tight text-[#0B3B2B] ' + (close ? 'mt-3' : 'mt-12') + ' mb-4 first:mt-0 text-balance'
             : lvl === 3
               ? 'font-display font-semibold text-[19px] sm:text-[21px] leading-snug text-[#0B3B2B] mt-9 mb-3'
               : 'font-display font-semibold text-[17px] text-[#0B3B2B] mt-7 mb-2';
@@ -327,7 +348,7 @@ function renderBody(input: Block[], seed = ''): string {
               (f, k) =>
                 `<details class="group"${k === 0 ? ' open' : ''}><summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 sm:px-6 py-4 font-display font-semibold text-[15.5px] text-[#0B3B2B] hover:bg-[#F7FAF6] [&::-webkit-details-marker]:hidden">${esc(
                   f.q
-                )}<span class="w-7 h-7 rounded-full bg-[#F0F5EC] text-[#2E7D32] flex items-center justify-center shrink-0 transition-transform group-open:rotate-45 text-lg leading-none">+</span></summary><p class="px-5 sm:px-6 pb-5 text-[14.5px] leading-relaxed text-[#4E5D55]">${esc(
+                )}<span class="w-7 h-7 rounded-full bg-[#F0F5EC] text-[#2E7D32] flex items-center justify-center shrink-0 transition-transform group-open:rotate-45 text-lg leading-none">+</span></summary><p class="px-5 sm:px-6 pb-5 text-[14.5px] leading-relaxed text-[#4E5D55] whitespace-pre-line">${esc(
                   f.a
                 )}</p></details>`
             )
@@ -527,6 +548,13 @@ function addInlineContact(blocks: Block[], topic: string) {
 function linkGrid(title: string, links: [string, string][]) {
   if (!links.length) return '';
   const VISIBLE = 20;
+  // two pages for one area: give the second link its own wording
+  const seen = new Set<string>();
+  links = links.map(([href, label]) => {
+    const l = seen.has(label) ? label.replace(/^Pest Control /, 'Pest Control in ') : label;
+    seen.add(l);
+    return [href, l];
+  });
   const item = ([href, label]: [string, string]) =>
     `<li><a href="${esc(href)}" class="flex h-full items-center justify-between gap-2 rounded-xl border border-[#E3EAE4] bg-white px-3 sm:px-4 py-2.5 sm:py-3 text-[13px] sm:text-[13.5px] leading-snug font-medium text-[#14201A] hover:border-[#9BD43A] hover:text-[#2E7D32] transition-colors"><span class="min-w-0 break-words">${esc(label)}</span><span aria-hidden="true" class="text-[#9BD43A]">&rarr;</span></a></li>`;
   const grid = 'grid grid-cols-2 lg:grid-cols-3 gap-2.5';
@@ -602,7 +630,7 @@ function blogListing(entries: ManifestEntry[]) {
             ? `<img src="${esc(m.img)}" alt="" loading="lazy" decoding="async" class="w-full aspect-[16/9] object-cover bg-[#EEF2EE]">`
             : '<div class="w-full aspect-[16/9] bg-[#0B3B2B]"></div>'
         }<div class="p-5 flex-1 flex flex-col">${
-          m.dt ? `<p class="text-[11.5px] text-[#6B7A72] mb-1.5 tabular-nums">${esc(m.dt)}</p>` : ''
+          m.dt ? `<p class="text-[11.5px] text-[#6B7A72] mb-1.5 ">${esc(niceDate(m.dt))}</p>` : ''
         }<h2 class="font-display font-semibold text-[16.5px] leading-snug text-[#0B3B2B] group-hover:text-[#2E7D32] mb-2">${esc(
           m.h || m.t
         )}</h2><p class="text-[13.5px] leading-relaxed text-[#4E5D55] line-clamp-3">${esc(m.d)}</p></div></a>`
@@ -972,7 +1000,7 @@ export function renderContentHtml(data: ContentData, manifest: ManifestEntry[] =
 <div class="relative z-10 w-full max-w-[1200px] mx-auto px-5 sm:px-10 py-12 sm:py-16 lg:py-20">
 ${kicker ? `<p class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B4F042] mb-4"><span class="w-1.5 h-1.5 rounded-full bg-[#B4F042]"></span>${esc(kicker)}</p>` : ''}
 <h1 class="font-display font-bold text-white text-[clamp(1.9rem,5.2vw,3.4rem)] leading-[1.08] tracking-[-0.01em] text-balance">${esc(h1)}</h1>
-${data.date && data.kind === 'post' ? `<p class="mt-3 text-sm text-white/70 tabular-nums">${esc(data.date)}</p>` : ''}
+${data.date && data.kind === 'post' ? `<p class="mt-3 text-sm text-white/70">${esc(niceDate(data.date))}</p>` : ''}
 ${intro ? `<p class="mt-5 text-[15.5px] sm:text-[17px] leading-relaxed text-white/85 [&_a]:text-[#B4F042] [&_a]:underline">${safeInline(intro)}</p>` : ''}
 <div class="mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-3">
 <a href="tel:${PHONE_TEL}" class="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-6 rounded-full bg-[#B4F042] hover:bg-[#A3E130] text-[#07251B] text-sm font-bold">${PHONE_ICON}Call ${PHONE_DISPLAY}</a>

@@ -120,7 +120,7 @@ export const Footer: React.FC<FooterProps> = ({
             {/* Col 2: Company */}
             <div className="col-span-1 lg:col-span-2 lg:pl-10 lg:pr-4">
               <h3 className="font-display font-medium text-[18px] sm:text-[20px] text-white mb-4 sm:mb-5">Company</h3>
-              <ul className="space-y-3">
+              <ul className="-my-1.5">
                 {COMPANY_LINKS.map((item) => (
                   <li key={item.label} className="flex items-center gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#C4F44E] shrink-0" aria-hidden="true" />
@@ -128,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenQuote()}
-                        className="text-[13.5px] text-white/85 hover:text-[#C4F44E] transition-colors cursor-pointer text-left"
+                        className="py-1.5 min-w-[44px] text-[13.5px] text-white/85 hover:text-[#C4F44E] transition-colors cursor-pointer text-left"
                       >
                         {item.label}
                       </button>
@@ -141,7 +141,7 @@ export const Footer: React.FC<FooterProps> = ({
                             onNavigateHomeSection(item.anchor);
                           }
                         }}
-                        className="text-[13.5px] text-white/85 hover:text-[#C4F44E] transition-colors"
+                        className="block py-1.5 min-w-[44px] text-[13.5px] text-white/85 hover:text-[#C4F44E] transition-colors"
                       >
                         {item.label}
                       </a>
@@ -154,7 +154,7 @@ export const Footer: React.FC<FooterProps> = ({
             {/* Col 3: Services */}
             <div className="col-span-1 lg:col-span-3 lg:pl-8 lg:pr-8 lg:border-r lg:border-white/10">
               <h3 className="font-display font-medium text-[18px] sm:text-[20px] text-white mb-4 sm:mb-5">Services</h3>
-              <ul className="space-y-3">
+              <ul className="-my-1.5">
                 {SERVICE_LINKS.map((item) => (
                   <li key={item.label} className="flex items-center gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#C4F44E] shrink-0" aria-hidden="true" />
@@ -167,7 +167,7 @@ export const Footer: React.FC<FooterProps> = ({
                           onOpenQuote(item.bookingTitle);
                         }
                       }}
-                      className="text-[13.5px] text-white/85 hover:text-[#C4F44E] transition-colors cursor-pointer text-left"
+                      className="py-1.5 min-w-[44px] text-[13.5px] text-white/85 hover:text-[#C4F44E] transition-colors cursor-pointer text-left"
                     >
                       {item.label}
                     </button>
@@ -187,10 +187,10 @@ export const Footer: React.FC<FooterProps> = ({
 
               <div className="border-t border-white/10 my-5" />
 
-              <h3 className="font-display font-medium text-[20px] text-white mb-3.5">Phone</h3>
+              <h3 className="font-display font-medium text-[20px] text-white mb-2">Phone</h3>
               <a
                 href="tel:+971557207420"
-                className="block text-[13.5px] text-white/80 hover:text-[#C4F44E] transition-colors mb-1.5 tabular-nums"
+                className="block py-1.5 text-[13.5px] text-white/80 hover:text-[#C4F44E] transition-colors tabular-nums"
               >
                 Mobile: 055 720 7420
               </a>
@@ -198,7 +198,7 @@ export const Footer: React.FC<FooterProps> = ({
                 href={waHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-[13.5px] text-white/80 hover:text-[#C4F44E] transition-colors mb-1.5 tabular-nums"
+                className="block py-1.5 text-[13.5px] text-white/80 hover:text-[#C4F44E] transition-colors tabular-nums"
               >
                 WhatsApp: 055 720 7420
               </a>
@@ -206,14 +206,14 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   key={o.tel}
                   href={`tel:${o.tel}`}
-                  className="block text-[13.5px] text-white/80 hover:text-[#C4F44E] transition-colors mb-1.5 tabular-nums"
+                  className="block py-1.5 text-[13.5px] text-white/80 hover:text-[#C4F44E] transition-colors tabular-nums"
                 >
                   {o.city} Office: {o.phone}
                 </a>
               ))}
               <a
                 href="mailto:info@aljazeerahpestcontrol.ae"
-                className="block text-[13.5px] text-white/80 hover:text-[#C4F44E] transition-colors"
+                className="block py-1.5 text-[13.5px] text-white/80 hover:text-[#C4F44E] transition-colors"
               >
                 info@aljazeerahpestcontrol.ae
               </a>
@@ -267,22 +267,22 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-white/85">
             <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
               <p>&copy; {new Date().getFullYear()} Al Jazeerah Pest Control Services</p>
-              <nav aria-label="Service areas" className="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 text-white/70">
+              <nav aria-label="Service areas" className="flex flex-wrap justify-center items-center gap-x-4 text-white/70">
                 {AREA_LINKS.map((a) => (
-                  <a key={a.href} href={a.href} className="hover:text-[#C4F44E] transition-colors">
+                  <a key={a.href} href={a.href} className="py-2 hover:text-[#C4F44E] transition-colors">
                     Pest Control {a.label}
                   </a>
                 ))}
               </nav>
             </div>
             <nav aria-label="Legal" className="flex items-center gap-6">
-              <a href="/terms-and-conditions/" className="hover:text-[#C4F44E] transition-colors">
+              <a href="/terms-and-conditions/" className="py-2 hover:text-[#C4F44E] transition-colors">
                 Terms &amp; Conditions
               </a>
-              <a href="/privacy-policy/" className="hover:text-[#C4F44E] transition-colors">
+              <a href="/privacy-policy/" className="py-2 hover:text-[#C4F44E] transition-colors">
                 Privacy Policy
               </a>
-              <a href="/contact/" className="hover:text-[#C4F44E] transition-colors">
+              <a href="/contact/" className="py-2 hover:text-[#C4F44E] transition-colors">
                 Contact Us
               </a>
             </nav>

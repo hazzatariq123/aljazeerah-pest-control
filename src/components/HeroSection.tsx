@@ -56,7 +56,7 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
             {/* Each point stays on ONE line: font scales with the space available */}
             <ul className="grid grid-cols-1 gap-x-6 gap-y-2 sm:gap-y-2.5">
               {HOME_POINTS.map((p) => (
-                <li key={p} className="flex items-center gap-2.5 whitespace-nowrap text-white/95 leading-snug text-[length:min(15px,calc((100vw-66px)/27.5))] sm:text-[15px]">
+                <li key={p} className="flex items-center gap-2.5 sm:whitespace-nowrap text-white/95 leading-snug text-[length:clamp(12px,calc((100vw-66px)/27.5),15px)] sm:text-[15px]">
                   <span className="w-[18px] h-[18px] rounded-full bg-[#B4F042] text-[#07251B] flex items-center justify-center shrink-0">
                     <Check className="w-3 h-3" strokeWidth={3} />
                   </span>

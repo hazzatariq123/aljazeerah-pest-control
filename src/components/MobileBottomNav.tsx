@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { WhatsAppLink } from './ContactButtons';
 import {
   ArrowRight,
@@ -16,6 +16,7 @@ import {
 } from '../data/insectraData';
 
 interface MobileBottomNavProps {
+  isHome: boolean;
   activePage: 'home' | ServicePageId;
   activeBookingTitle?: string;
   onNavigatePage: (page: 'home' | ServicePageId, anchorId?: string) => void;
@@ -29,12 +30,22 @@ const isPestRoute = (page: 'home' | ServicePageId): boolean =>
   page !== 'home' && PEST_MENU_ITEMS.some((item) => item.id === page);
 
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
+  isHome,
   activePage,
   activeBookingTitle,
   onNavigatePage,
   onOpenQuote,
 }) => {
   const [sheetTab, setSheetTab] = useState<'pest' | 'cleaning' | null>(null);
+
+  useEffect(() => {
+    if (!sheetTab) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSheetTab(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [sheetTab]);
 
   const pestActive = isPestRoute(activePage);
   const cleaningActive = isCleaningRoute(activePage);
@@ -59,11 +70,11 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
               onNavigatePage('home', 'home');
             }}
             className={`h-full min-w-[44px] flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-95 cursor-pointer ${
-              activePage === 'home' && !sheetTab ? 'text-[#05412D]' : 'text-[#5A6B62]'
+              isHome && !sheetTab ? 'text-[#05412D]' : 'text-[#5A6B62]'
             }`}
           >
-            <Home className="w-5 h-5" strokeWidth={activePage === 'home' ? 2.4 : 1.9} />
-            <span className="text-[10px] font-semibold tracking-tight">Home</span>
+            <Home className="w-5 h-5" strokeWidth={isHome ? 2.4 : 1.9} />
+            <span className="text-[11px] font-semibold tracking-tight">Home</span>
           </button>
 
           <button
@@ -78,7 +89,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
               className="w-5 h-5"
               strokeWidth={pestActive || sheetTab === 'pest' ? 2.4 : 1.9}
             />
-            <span className="text-[10px] font-semibold tracking-tight">Pest</span>
+            <span className="text-[11px] font-semibold tracking-tight">Pest</span>
           </button>
 
           <button
@@ -93,7 +104,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
               className="w-5 h-5"
               strokeWidth={cleaningActive || sheetTab === 'cleaning' ? 2.4 : 1.9}
             />
-            <span className="text-[10px] font-semibold tracking-tight">Cleaning</span>
+            <span className="text-[11px] font-semibold tracking-tight">Cleaning</span>
           </button>
 
           <button
@@ -107,7 +118,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             <span className="inline-flex items-center justify-center w-9 h-7 rounded-full bg-[#B4F042] text-[#05412D]">
               <CalendarCheck className="w-4 h-4" strokeWidth={2.3} />
             </span>
-            <span className="text-[10px] font-bold text-[#05412D] tracking-tight">Book</span>
+            <span className="text-[11px] font-bold text-[#05412D] tracking-tight">Book</span>
           </button>
         </div>
       </nav>
