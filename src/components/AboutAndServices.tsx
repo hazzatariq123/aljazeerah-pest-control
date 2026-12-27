@@ -337,6 +337,13 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
               </article>
             ))}
           </div>
+          <p className="mt-6 max-w-3xl mx-auto text-center text-[15px] sm:text-[16px] leading-[1.8] text-[#3F4D46]">
+            Not sure which one you need? Start with our{' '}
+            <a href="/pest-control/" className="font-semibold text-[#1F6A47] underline underline-offset-4 decoration-[#9BD43A] hover:text-[#0B3B2B]">general pest control service</a>, or choose{' '}
+            <a href="/residential-pest-control/" className="font-semibold text-[#1F6A47] underline underline-offset-4 decoration-[#9BD43A] hover:text-[#0B3B2B]">residential pest control</a> for your home and{' '}
+            <a href="/commercial-pest-control/" className="font-semibold text-[#1F6A47] underline underline-offset-4 decoration-[#9BD43A] hover:text-[#0B3B2B]">commercial pest control</a> for your business. We also offer{' '}
+            <a href="/cleaning/" className="font-semibold text-[#1F6A47] underline underline-offset-4 decoration-[#9BD43A] hover:text-[#0B3B2B]">cleaning services in Dubai</a>.
+          </p>
         </div>
       </section>
 

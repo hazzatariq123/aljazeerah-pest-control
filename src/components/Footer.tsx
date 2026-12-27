@@ -5,6 +5,7 @@ import { waHref } from '../content/contact';
 import { ArrowUpRight } from 'lucide-react';
 
 import type { ServicePageId } from '../data/insectraData';
+import { pathForPage } from '../data/routes';
 
 interface FooterProps {
   onOpenQuote: (serviceTitle?: string) => void;
@@ -158,19 +159,12 @@ export const Footer: React.FC<FooterProps> = ({
                 {SERVICE_LINKS.map((item) => (
                   <li key={item.label} className="flex items-center gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#C4F44E] shrink-0" aria-hidden="true" />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (onOpenPestPage) {
-                          onOpenPestPage(item.pageId);
-                        } else {
-                          onOpenQuote(item.bookingTitle);
-                        }
-                      }}
-                      className="py-1.5 min-w-[44px] text-[13.5px] text-white/85 hover:text-[#C4F44E] transition-colors cursor-pointer text-left"
+                    <a
+                      href={pathForPage(item.pageId)}
+                      className="block py-1.5 min-w-[44px] text-[13.5px] text-white/85 hover:text-[#C4F44E] transition-colors"
                     >
                       {item.label}
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ul>

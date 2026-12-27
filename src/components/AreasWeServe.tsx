@@ -111,6 +111,13 @@ export default function AreasWeServe() {
             )}
           </div>
         ))}
+
+        <p className="mt-8 text-[15px] leading-[1.8] text-[#3F4D46]">
+          Outside Dubai? See our local pages for{' '}
+          <a href="/pest-control-sharjah/" className="font-semibold text-[#1F6A47] underline underline-offset-4 decoration-[#9BD43A] hover:text-[#0B3B2B]">pest control in Sharjah</a>,{' '}
+          <a href="/pest-control-ajman/" className="font-semibold text-[#1F6A47] underline underline-offset-4 decoration-[#9BD43A] hover:text-[#0B3B2B]">pest control in Ajman</a> and{' '}
+          <a href="/pest-control-abu-dhabi/" className="font-semibold text-[#1F6A47] underline underline-offset-4 decoration-[#9BD43A] hover:text-[#0B3B2B]">pest control in Abu Dhabi</a>.
+        </p>
       </div>
     </section>
   );

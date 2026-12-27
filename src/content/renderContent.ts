@@ -4,6 +4,19 @@
  * prerendered HTML and the client render are identical. Only local, dependency-free imports.
  */
 import { CARD_IMAGES } from './cardImages.ts';
+import {
+  CHILD_GRIDS,
+  PEST_CARD_LINK_PAGES,
+  SILO_TEXT,
+  areaText,
+  crumbName,
+  crumbsFor,
+  guidesFor,
+  nearbyAreas,
+  outerAreas,
+  postUpText,
+  siblingPosts,
+} from './silo.ts';
 import { SITE_STATS, statLinkAttrs, GOOGLE_REVIEWS_URL } from './siteStats.ts';
 import { PEST_GUIDES, STARTING_PRICES } from './pestGuides.ts';
 import { PHONE_DISPLAY, PHONE_TEL } from './contact.ts';
@@ -52,22 +65,6 @@ export interface ManifestEntry {
 }
 
 
-const SERVICE_LINKS: [string, string][] = [
-  ['/pest-control/', 'General Pest Control'],
-  ['/cockroach-pest-control/', 'Cockroach Control'],
-  ['/ant-pest-control/', 'Ant Control'],
-  ['/bed-bug-pest-control/', 'Bed Bug Treatment'],
-  ['/termite-control/', 'Termite Control'],
-  ['/rat-pest-control-service/', 'Rat & Rodent Control'],
-  ['/pest-mosquito-control/', 'Mosquito Control'],
-  ['/flies-pest-control/', 'Flies Control'],
-  ['/bird-pest-control-dubai/', 'Bird Control'],
-  ['/honey-bee-control-services/', 'Honey Bee Removal'],
-  ['/lizard-pest-control-dubai/', 'Lizard Control'],
-  ['/wasp-control-services/', 'Wasp Control'],
-  ['/snake-control/', 'Snake Control'],
-];
-
 const esc = (s: string) =>
   String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -90,17 +87,6 @@ const CHECK =
 
 const PHONE_ICON =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>';
-
-const CLEANING_LINKS: [string, string][] = [
-  ['/cleaning/', 'Cleaning Services'],
-  ['/cleaning/general-cleaning/', 'General Cleaning'],
-  ['/cleaning/general-cleaning/villa-cleaning/', 'Villa Cleaning'],
-  ['/cleaning/general-cleaning/glass-cleaning/', 'Glass Cleaning'],
-  ['/cleaning/general-cleaning/water-tank-cleaning/', 'Water Tank Cleaning'],
-  ['/cleaning/elevator-cleaning/', 'Elevator Cleaning'],
-  ['/cleaning/elevator-cleaning/elevator-polishing/', 'Elevator Polishing'],
-  ['/cleaning/elevator-cleaning/paper-removal/', 'Paper Removal'],
-];
 
 const isCleaningPath = (p: string) => p.startsWith('/cleaning/');
 
@@ -566,59 +552,77 @@ function linkGrid(title: string, links: [string, string][]) {
   return `<section class="mt-16"><h2 class="font-display font-semibold text-[22px] sm:text-[26px] text-[#0B3B2B] mb-5">${esc(title)}</h2><ul class="${grid}">${first}</ul>${more}</section>`;
 }
 
-/** Links shown under a page: services + nearby areas / related posts */
+const TEXT_LINK = 'font-semibold text-[#2E7D32] underline underline-offset-4 decoration-[#9BD43A] hover:text-[#0B3B2B]';
+/** "[anchor](/path/)" text from silo.ts */
+const siloHtml = (x: string) => esc(x).replace(/\[([^\]]+)\]\((\/[^)]*)\)/g, `<a href="$2" class="${TEXT_LINK}">$1</a>`);
+/** paragraph at the end of the article that points to the main page and close relatives */
+function siloParagraph(data: ContentData, manifest: ManifestEntry[], body: string) {
+  const me = manifest.find((m) => m.p === data.path);
+  let text = SILO_TEXT[data.path] || '';
+  if (!text && data.kind === 'location' && me && !me.hub) text = areaText(me, manifest);
+  if (!text && data.kind === 'post') {
+    const up = postUpText(data.path);
+    // the article itself already links to its service page
+    if (!body.includes(`href="${up.up}"`)) text = up.text;
+  }
+  return text
+    ? `<p class="mt-10 border-l-4 border-[#B4F042] pl-4 sm:pl-5 text-[15px] sm:text-[16px] leading-[1.8] text-[#3F4D46]">${siloHtml(text)}</p>`
+    : '';
+}
+/** a page links to the same address once in its text, and never to itself */
+function dedupeTextLinks(html: string, path: string) {
+  const seen = new Set<string>([path]);
+  return html.replace(/<a\s[^>]*?href="(\/[^"#]*)"[^>]*>((?:[^<]|<\/?(?:strong|em|b|br)\b[^>]*>)*)<\/a>/g, (tag, href, text) => {
+    if (seen.has(href)) return text;
+    seen.add(href);
+    return tag;
+  });
+}
+
+/** Links under a page: its own sub pages, its guides, or its neighbours (see silo.ts) */
 export function relatedLinks(data: ContentData, manifest: ManifestEntry[]) {
   const me = manifest.find((m) => m.p === data.path);
   const html: string[] = [];
-  // emirates without a city page of their own have only a few areas, so they are linked together
-  const hubCities = new Set(['Dubai', ...manifest.filter((m) => m.hub).map((m) => m.c)]);
-  const groupOf = (m: ManifestEntry) => (hubCities.has(m.c) ? m.c : 'the UAE');
-  if (data.kind === 'location' && me) {
-    const same = manifest
-      .filter((m) => m.k === 'location' && groupOf(m) === groupOf(me) && m.p !== me.p && !m.hub)
-      .sort((a, b) => (a.a || '').localeCompare(b.a || ''));
-    const hub = manifest.find((m) => m.hub && m.c === me.c && m.p !== me.p);
+  if (!me) return '';
+  if (data.kind === 'location') {
     if (me.hub) {
-      // city hub: list every area in the city
-      const areas = same
+      const areas = manifest
+        .filter((m) => m.k === 'location' && m.c === me.c && !m.hub)
         .map((m) => [m.p, `Pest Control ${m.a || m.h}`] as [string, string])
         .sort((a, b) => a[1].localeCompare(b[1]));
       html.push(linkGrid(`Pest Control Areas We Serve in ${me.c} (${areas.length})`, areas));
+      const outer = outerAreas(me.c || '', manifest);
+      html.push(linkGrid(outer.title, outer.links));
+      html.push(linkGrid(`Guides for ${me.c}`, guidesFor(data.path, manifest)));
       const otherHubs = manifest
         .filter((m) => m.hub && m.p !== me.p)
         .map((m) => [m.p, `Pest Control ${m.c}`] as [string, string]);
       html.push(linkGrid('Other emirates we cover', [['/', 'Pest Control Dubai'], ...otherHubs]));
     } else {
-      // the neighbours in the A-Z list, going round at the ends, so every area page is linked from about 11 others
-      const idx = same.findIndex((m) => (m.a || '').localeCompare(me.a || '') > 0);
-      const start = (idx < 0 ? same.length : idx) - 5;
-      const near = Array.from({ length: Math.min(11, same.length) }, (_, n) => same[(start + n + 5 * same.length) % same.length]).map((m) => [m.p, `Pest Control ${m.a}`] as [string, string]);
-      if (hub) near.unshift([hub.p, `Pest Control ${hub.c}`]);
-      else if (me.c === 'Dubai') near.unshift(['/', 'Pest Control Dubai']);
-      html.push(linkGrid(`More areas we cover in ${groupOf(me)}`, near));
+      const { group, links } = nearbyAreas(me, manifest);
+      html.push(linkGrid(`More areas we cover in ${group}`, links));
     }
-  }
-  if (data.kind === 'post') {
-    const others = manifest.filter((m) => m.k === 'post' && m.p !== data.path && m.p !== '/blog/');
-    const i = others.findIndex((m) => (m.dt || '') < (me?.dt || ''));
-    const pick = others.slice(Math.max(0, i), Math.max(0, i) + 6).map((m) => [m.p, m.h || m.t] as [string, string]);
-    html.push(linkGrid('More from our blog', pick));
-  }
-  if (data.kind === 'service' && isCleaningPath(data.path)) {
-    html.push(linkGrid('More cleaning services', CLEANING_LINKS.filter(([h]) => h !== data.path)));
-  } else if (!PEST_GUIDES[data.path] && !me?.hub) {
-    // city hubs already show the pest cards with images
-    html.push(linkGrid('Our pest control services', SERVICE_LINKS.filter(([h]) => h !== data.path)));
-  }
-  if (data.kind === 'service') {
-    // Dubai focus: link the Dubai communities, not the other emirates
-    const dubai = manifest
-      .filter((m) => !m.hub && m.c === 'Dubai' && m.a)
-      .slice(0, 11)
-      .map((m) => [m.p, `Pest Control ${m.a}`] as [string, string]);
-    html.push(linkGrid('Areas we serve in Dubai', [['/', 'Pest Control Dubai'], ...dubai]));
+  } else if (data.kind === 'post') {
+    const near = siblingPosts(data.path, manifest);
+    // very small topics are filled up with general guides
+    const extra = near.length < 3 ? guidesFor('/pest-control/', manifest, 4 - near.length).filter(([h]) => h !== data.path) : [];
+    html.push(linkGrid('Related guides', [...near, ...extra]));
+  } else {
+    const children = CHILD_GRIDS[data.path];
+    if (children) html.push(linkGrid(children.title, children.links));
+    html.push(linkGrid('Helpful guides', guidesFor(data.path, manifest)));
   }
   return html.join('');
+}
+
+/** Home > main page > this page */
+function breadcrumbHtml(data: ContentData, manifest: ManifestEntry[], h1: string) {
+  const me = manifest.find((m) => m.p === data.path);
+  if (!me) return '';
+  const items = crumbsFor(data.path, manifest)
+    .map(([h, l]) => `<li class="flex items-center gap-1.5 shrink-0"><a href="${esc(h)}" class="py-3 hover:text-[#B4F042] underline-offset-4 hover:underline">${esc(l)}</a><span aria-hidden="true" class="text-white/45">/</span></li>`)
+    .join('');
+  return `<nav aria-label="Breadcrumb" class="-mt-3 mb-2"><ol class="flex items-center gap-1.5 text-[13px] text-white/80 min-w-0">${items}<li aria-current="page" class="truncate min-w-0 text-white/65">${esc(crumbName(me, h1))}</li></ol></nav>`;
 }
 
 function blogListing(entries: ManifestEntry[]) {
@@ -647,11 +651,8 @@ export function twoLineSize(text: string) {
   return `calc((min(100vw, 1200px) - 80px) * ${(2 / (n * 0.56)).toFixed(4)})`;
 }
 
-function serviceHero(data: ContentData, h1: string, intro: string) {
+function serviceHero(data: ContentData, h1: string, intro: string, crumbs: string) {
   const src = data.banner || data.hero || '/assets/hero-technicians.webp';
-  const cleaning = isCleaningPath(data.path);
-  const hub: [string, string] = cleaning ? ['Cleaning', '/cleaning/'] : ['Pest Control', '/pest-control/'];
-  const isHub = data.path === hub[1];
   const srcset = src.endsWith('.webp')
     ? ` srcset="${esc(src.replace('.webp', '-480.webp'))} 480w, ${esc(src.replace('.webp', '-800.webp'))} 800w, ${esc(src.replace('.webp', '-1280.webp'))} 1280w, ${esc(src)} ${heroFullWidth(src)}w" sizes="${HERO_SIZES}"`
     : '';
@@ -660,6 +661,7 @@ function serviceHero(data: ContentData, h1: string, intro: string) {
 <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#031F14]/90 via-[#04281A]/55 to-[#04281A]/45"></div>
 <div aria-hidden="true" class="absolute inset-0 bg-[#04281A]/45 md:bg-transparent md:bg-gradient-to-r md:from-[#031F14]/75 md:via-[#031F14]/45 md:to-transparent"></div>
 <div class="relative z-10 w-full max-w-[1200px] mx-auto px-5 sm:px-10 pt-10 pb-12 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20">
+${crumbs}
 <h1 class="font-display font-bold text-white leading-[1.12] tracking-[-0.01em] text-balance text-[length:clamp(1.6rem,var(--h1fs),3.6rem)] sm:text-[length:clamp(1.25rem,var(--h1fs),3.6rem)]" style="--h1fs:${twoLineSize(h1)}">${esc(h1)}</h1>
 ${intro ? `<p class="mt-5 text-[15.5px] sm:text-[17px] leading-relaxed text-white/85 [&_a]:text-[#B4F042] [&_a]:underline">${safeInline(intro)}</p>` : ''}
 <div class="mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-3">
@@ -847,7 +849,7 @@ const isStockServiceCard = (b: Block) =>
   /^(Residential|Commercial) Pest Control( Service)?( (in )?[A-Z][\w ]*)?$|^Pest Prevention Service$|^Cockroach Control Service$/i.test(b.h.trim());
 
 /** swap old theme blocks for real, city-focused ones */
-function localizeBlocks(blocks: Block[], city: string, withResCom: boolean): Block[] {
+function localizeBlocks(blocks: Block[], city: string, withResCom: boolean, linkCards: boolean): Block[] {
   const out: Block[] = [];
   let resComDone = false;
   for (let i = 0; i < blocks.length; i++) {
@@ -877,7 +879,7 @@ function localizeBlocks(blocks: Block[], city: string, withResCom: boolean): Blo
         out.push({ t: 'raw', html: resComHtml(city) });
         resComDone = true;
       }
-      out.push({ t: 'raw', html: localPestsHtml(names, city, !withResCom) });
+      out.push({ t: 'raw', html: localPestsHtml(names, city, linkCards) });
       continue;
     }
     out.push(b);
@@ -951,10 +953,11 @@ export function renderContentHtml(data: ContentData, manifest: ManifestEntry[] =
 
   {
     const city = (data.kind === 'location' && (me?.c || me?.a)) || 'Dubai';
-    const localized = localizeBlocks(blocks, city, data.kind === 'location' && !!me?.hub);
+    const localized = localizeBlocks(blocks, city, data.kind === 'location' && !!me?.hub, !!me?.hub || PEST_CARD_LINK_PAGES.has(data.path));
     blocks.splice(0, blocks.length, ...(data.kind === 'service' ? localized.filter((b) => b.t !== 'stat') : localized));
   }
-  if (PEST_GUIDES[data.path]) {
+  // old "other services" cards to every pest: the silo links replace them
+  if (PEST_GUIDES[data.path] || isCleaningPath(data.path)) {
     const o = blocks.findIndex((b) => b.t === 'h' && /^other services$/i.test(b.x.trim()));
     if (o >= 0) {
       let e = o + 1;
@@ -990,14 +993,18 @@ export function renderContentHtml(data: ContentData, manifest: ManifestEntry[] =
     );
   }
 
+  body = dedupeTextLinks(body + siloParagraph(data, manifest, body), data.path);
+  const crumbs = breadcrumbHtml(data, manifest, h1);
+
   const hero =
     data.kind === 'service'
-      ? serviceHero(data, h1, intro)
+      ? serviceHero(data, h1, intro, crumbs)
       : `<section class="relative w-full overflow-hidden bg-[#04281A] pt-16 lg:pt-24">
 <img src="${esc(heroVariant(heroSrc, 800))}"${heroSrcset(heroSrc)} alt="" width="800" height="450" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full max-md:h-[420px] max-md:[mask-image:linear-gradient(to_bottom,black_55%,transparent)] object-cover ${heroSrc.includes('/al-jazeerah-team') ? 'object-top ' : ''}select-none pointer-events-none">
 <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#031F14]/90 via-[#04281A]/55 to-[#04281A]/45"></div>
 <div aria-hidden="true" class="absolute inset-0 bg-[#04281A]/45 md:bg-transparent md:bg-gradient-to-r md:from-[#031F14]/75 md:via-[#031F14]/45 md:to-transparent"></div>
 <div class="relative z-10 w-full max-w-[1200px] mx-auto px-5 sm:px-10 py-12 sm:py-16 lg:py-20">
+${crumbs}
 ${kicker ? `<p class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B4F042] mb-4"><span class="w-1.5 h-1.5 rounded-full bg-[#B4F042]"></span>${esc(kicker)}</p>` : ''}
 <h1 class="font-display font-bold text-white text-[clamp(1.9rem,5.2vw,3.4rem)] leading-[1.08] tracking-[-0.01em] text-balance">${esc(h1)}</h1>
 ${data.date && data.kind === 'post' ? `<p class="mt-3 text-sm text-white/70">${esc(niceDate(data.date))}</p>` : ''}

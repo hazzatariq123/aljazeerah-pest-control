@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SECTOR_LINKS } from '../src/data/sectors.ts';
 import { renderContentHtml, notFoundHtml, heroSrcsetValue, heroVariant, HERO_SIZES } from '../src/content/renderContent.ts';
+import { crumbName, crumbsFor } from '../src/content/silo.ts';
 import { PEST_GUIDES, STARTING_PRICES } from '../src/content/pestGuides.ts';
 import { PAGE_VIDEOS, ALL_JOB_PHOTOS, TEAM_PHOTOS } from '../src/content/videos.ts';
 import { OFFICES } from '../src/content/offices.ts';
@@ -223,17 +224,13 @@ for (const m of manifest) {
     extraHead += `    <link rel="preload" as="image" href="${attr(heroVariant(hero, 800))}"${set ? ` imagesrcset="${attr(set)}" imagesizes="${HERO_SIZES}"` : ''} fetchpriority="high" />\n`;
   }
   extraHead += jsonLd(siteGraph({ pathname: m.p, title: data.title || m.t, description: data.description || m.d, image: data.hero && data.hero.startsWith('/assets/') ? data.hero : m.img }));
-  const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }];
-  if (m.k === 'location' && m.c && !m.hub) {
-    const hub = manifest.find((x) => x.hub && x.c === m.c);
-    if (hub) crumbs.push({ '@type': 'ListItem', position: 2, name: `Pest Control ${m.c}`, item: SITE + hub.p });
-  } else if (m.k === 'post') {
-    crumbs.push({ '@type': 'ListItem', position: 2, name: 'Blog', item: SITE + '/blog/' });
-  } else if (m.k === 'service') {
-    const hubP = m.p.startsWith('/cleaning/') ? '/cleaning/' : '/pest-control/';
-    if (m.p !== hubP) crumbs.push({ '@type': 'ListItem', position: 2, name: hubP === '/cleaning/' ? 'Cleaning' : 'Pest Control', item: SITE + hubP });
-  }
-  crumbs.push({ '@type': 'ListItem', position: crumbs.length + 1, name: m.h || m.t, item: SITE + m.p });
+  // same trail as the visible breadcrumb
+  const crumbs = [...crumbsFor(m.p, manifest), [m.p, crumbName(m, m.h || m.t)]].map(([href, name], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item: SITE + href,
+  }));
   extraHead += jsonLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs });
   const faqs = (data.blocks || []).filter((b) => b.t === 'faq').flatMap((b) => b.items);
   if (faqs.length) {
